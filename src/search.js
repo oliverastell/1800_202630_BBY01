@@ -5,7 +5,7 @@ import { doc, setDoc, collection, getDocs, deleteDoc } from "firebase/firestore"
 import { bookmarkT, getPersonalBookmarks } from "./bookmarks.js";
 import { confirmAction, showError } from "./alerts.js";
 import { bookmarkForBuilding, searchLocations } from "./bookmarkNames.js";
-import { setMapFilter } from "./mapFilters.js";
+import { selectFilterPlaceAt, setMapFilter } from "./mapFilters.js";
 import { enableMapHold, trackRecentTouch } from "./mobileInteractions.js";
 import { loadFloorFeatures, roomAnchor } from "./floorPlan.js";
 import { setupBackButton } from "./backButton.js";
@@ -508,6 +508,8 @@ export function setupSearch({ map, mapReady, pinLayer, markerLayer, clearMarkers
       const room = await findRoomAt(building, level, lngLat);
       if (request !== mapPointRequest) return;
       clearMarkers(markerLayer);
+      // A washroom, dining venue, or study room at this spot wins over the plain room/building.
+      if (selectFilterPlaceAt(map, { building, level, room, lngLat })) return;
       if (room) {
         const [roomLng, roomLat] = roomAnchor(room);
         locationDetails.selectLocation({ lng: roomLng, lat: roomLat },
@@ -515,6 +517,10 @@ export function setupSearch({ map, mapReady, pinLayer, markerLayer, clearMarkers
       } else {
         locationDetails.selectLocation({ lng, lat }, building.name, building);
       }
+      return;
+    }
+    if (selectFilterPlaceAt(map, { lngLat })) {
+      clearMarkers(markerLayer);
       return;
     }
     highlightBuilding(map, null, locationDetails.getDefaultFloor());

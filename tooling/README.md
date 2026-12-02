@@ -172,3 +172,16 @@ level, and rejects oversized input before writing.
 | Feature belongs to another building/level | Match `--building` and `--floor` to every feature's properties. |
 | Floor data is too large | The script rejects payloads over 800,000 estimated bytes; reduce the input size before retrying. |
 | Import succeeds but no floor appears | Check parent building fields, `floorLevels`, client Firestore read permissions, and whether an older `rooms` field overrides imported `features`. Refresh the page to clear the app's floor cache. |
+
+## Import study rooms
+
+`studyrooms.json` in the project root lists study rooms by building. Preview, then import
+with the same credentials as above:
+
+```sh
+npm run import:studyrooms -- --dry-run
+npm run import:studyrooms
+```
+
+Add `--replace` to also delete Firestore study rooms that are no longer in the file.
+Firestore security rules must allow signed-out and signed-in users to read `studyrooms`.

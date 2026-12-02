@@ -83,6 +83,12 @@ function bookmarkT(currentButton) {
       if (currentButton.dataset.selectionVersion === selectionVersion) currentButton.disabled = false;
       if (saved) {
         addBookmarkToList(searchTarget, text, coordinates);
+        // Show "Saved" right away; the event below only swaps dropped pins for
+        // bookmark pins, so it does not cover every selection (e.g. filter pins).
+        if (currentButton.id === "bookmarkSelectedLocation"
+            && currentButton.dataset.selectionVersion === selectionVersion) {
+          syncLocationBookmark(currentButton, text);
+        }
         window.dispatchEvent(new CustomEvent("location-bookmark-saved", {
           detail: { searchTarget, name: text, ...coordinates }
         }));

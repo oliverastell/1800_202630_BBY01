@@ -18,10 +18,20 @@ function locationDetailItems(building) {
   return building.details.filter(value => typeof value === "string").map(value => value.trim()).filter(Boolean);
 }
 
+// A detail is plain text, or { text, href } for an external link.
 function detailListItems(details) {
   return details.map(detail => {
     const item = document.createElement("li");
-    item.textContent = detail;
+    if (typeof detail === "string") {
+      item.textContent = detail;
+    } else {
+      const link = document.createElement("a");
+      link.href = detail.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = detail.text;
+      item.append(link);
+    }
     return item;
   });
 }

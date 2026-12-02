@@ -5,7 +5,7 @@ node_modules/
 .vscode/
 .idea/
 .env
-./firebase/
+.firebase/
 
 /public/data/building-parkings/
 /public/data/burnabyBuildings.json
