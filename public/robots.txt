@@ -1,0 +1,6 @@
+# Everything may be crawled. The login page is kept out of search results
+# with a noindex tag instead of being blocked here, so Google can read that tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://bcit-campus-map.web.app/sitemap.xml

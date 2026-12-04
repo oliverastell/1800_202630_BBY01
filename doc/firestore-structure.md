@@ -8,6 +8,7 @@ buildings/{buildingId}                 Shared building information
   floors/{floorId}                     Rooms or imported floor geometry
 washrooms/{washroomId}                 Shared washroom locations
 dining/{venueId}                      Shared campus dining locations
+studyrooms/{buildingId}-{roomId}      Shared study rooms
 users/{uid}
   bookmarks/{searchTarget}             Personal names and saved locations
   recentSearches/{searchTarget}        Personal search history
@@ -113,6 +114,25 @@ Path: `dining/{venueId}`. Read by `../src`.
 | `buildingId` | string | Building document ID. |
 | `location` | GeoPoint | Marker position. |
 | `floorId` | string, optional | Verified floor ID, such as `f1`. A venue with no floor appears on all floors. |
+
+## Study rooms
+
+Path: `studyrooms/{buildingId}-{roomId}`, for example `studyrooms/sw1-1020a`.
+Written by `../tooling/import-studyrooms.js` from `../studyrooms.json`; read by `../src/mapFilters.js`.
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| `type` | string | Always `studyroom`. |
+| `buildingId` | string | Building document ID, such as `sw1`. Rooms in unknown buildings are skipped. |
+| `roomId` | string | Room number as shown on the floor plan, such as `1020A`. |
+| `floorId` | string | Floor ID, such as `f1`. The importer takes it from the first digit of the room number unless the room sets `floor`. |
+| `capacity` | integer, optional | Number of seats. |
+| `bookingUrl` | string, optional | HTTPS booking page. Rooms without one are shown as not needing booking. |
+| `updatedAt` | Firestore Timestamp | Server timestamp of the import. |
+
+Study rooms have no stored coordinates. The app places each one by matching
+`roomId` to a room name on `buildings/{buildingId}/floors/{floorId}`, falling
+back to the building centre.
 
 ## Personal bookmarks
 

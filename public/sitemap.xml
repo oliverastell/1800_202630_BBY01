@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages Google should index. "/" is left out: visitors without a recent visit
+     (including Google's crawler) are redirected from it to /welcome. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://bcit-campus-map.web.app/welcome</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+</urlset>
